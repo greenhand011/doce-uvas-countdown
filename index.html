@@ -7,83 +7,82 @@
 <meta name="description" content="按马德里太阳门广场钟楼节奏：预警钟别吃，00:00:00 第一颗，之后每 3 秒一颗，12 颗吃完迎新年。">
 <style>
   :root{
-    --orange:#ff4d00; --ink:#0a0a0a; --paper:#ffffff;
-    --line:rgba(10,10,10,.85); --muted:rgba(10,10,10,.72);
+    --bg:#0d1026; --bg2:#1b1140; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+    --text:#fff8ec; --muted:#cfc7e8; --gold:#f6c453; --gold2:#ffdf8e;
+    --grape:#7ac74f; --grape-dark:#4c8a2d; --red:#ff5d73; --ok:#57e6a9;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    font-family:"Helvetica Neue",Helvetica,Arial,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    color:var(--ink); min-height:100dvh; background:var(--orange);
-    padding:22px 18px 44px; overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:var(--text); min-height:100dvh;
+    background:
+      radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(1.5px 1.5px at 82% 12%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(2px 2px at 64% 34%, rgba(255,223,142,.85), transparent 60%),
+      radial-gradient(1.5px 1.5px at 28% 52%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(2px 2px at 90% 58%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(1.5px 1.5px at 45% 78%, rgba(255,223,142,.7), transparent 60%),
+      radial-gradient(900px 500px at 80% -10%, rgba(246,196,83,.28), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(122,79,199,.35), transparent 60%),
+      linear-gradient(160deg,#160b38,#2a1458 55%,#1b1140);
+    padding:20px 16px 40px;
   }
-  .wrap{max-width:900px;margin:0 auto}
-  header{text-align:left;margin:4px 0 18px}
-  .kicker{letter-spacing:.32em;font-size:12px;font-weight:800;text-transform:uppercase}
-  h1{margin:8px 0 8px;font-size:clamp(34px,8vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.01em}
-  .sub{color:var(--ink);font-size:16px;line-height:1.55;margin:0;font-weight:600;max-width:34em}
-  .card{background:transparent;border:2.5px solid var(--ink);border-radius:0;padding:20px;margin:16px 0}
-  /* ---- poster hero ---- */
-  .phase{position:relative;overflow:hidden;text-align:left;padding:24px 20px 22px;min-height:480px;border:none}
-  #bigSeconds{
-    position:absolute;right:-.14em;top:-.16em;z-index:0;
-    font-size:clamp(230px,52vw,430px);font-weight:900;line-height:.82;letter-spacing:-.09em;color:var(--ink);
-    font-variant-numeric:tabular-nums;pointer-events:none;user-select:none;
-  }
-  #hands{position:absolute;left:34%;top:52%;width:min(62vw,460px);height:min(62vw,460px);
-    transform:translate(-50%,-50%);z-index:1;pointer-events:none}
-  .phase .fg{position:relative;z-index:2;max-width:62%}
-  #phaseTag{display:inline-block;padding:5px 12px;border:2px solid var(--ink);font-size:13px;font-weight:800;letter-spacing:.18em;background:var(--orange)}
-  #clock{font-variant-numeric:tabular-nums;font-size:clamp(30px,7vw,46px);font-weight:900;letter-spacing:.02em;margin-top:16px}
-  .goldline{height:3px;width:120px;margin:10px 0 2px;background:var(--ink)}
-  #bigSecLabel{font-size:14px;font-weight:800;letter-spacing:.28em;margin-top:14px}
-  #bigMsg{font-size:clamp(34px,8vw,56px);font-weight:900;line-height:1.12;margin:10px 0 8px}
-  #bigMsg .num{color:var(--paper)}
-  #subMsg{color:var(--ink);font-size:clamp(18px,4.6vw,24px);font-weight:800;min-height:30px;margin:0}
-  #countdown{font-variant-numeric:tabular-nums;font-size:17px;font-weight:700;margin-top:10px}
-  .bar{height:8px;background:rgba(255,255,255,.45);overflow:hidden;margin:16px 0 4px;max-width:340px}
-  #barFill{height:100%;width:0%;background:var(--ink);transition:width .1s linear}
-  @media(max-width:560px){.phase{min-height:440px}.phase .fg{max-width:70%}#hands{left:40%}}
-  /* ---- grapes: black discs ---- */
-  .grapes{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:6px}
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;margin:8px 0 14px}
+  .kicker{letter-spacing:.35em;font-size:12px;color:var(--gold2);text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.15}
+  .sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(8px)}
+  .phase{text-align:center;padding:26px 16px 20px}
+  #phaseTag{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font-size:13px;letter-spacing:.15em}
+  #bigMsg{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(32px,8.5vw,56px);font-weight:800;line-height:1.2;margin:16px 0 8px;color:#fff}
+  #bigMsg .num{color:var(--gold)}
+  #subMsg{color:var(--gold2);font-size:clamp(17px,4.5vw,22px);font-weight:600;min-height:28px;margin:0}
+  #clock{font-variant-numeric:tabular-nums;font-size:clamp(44px,13vw,76px);font-weight:800;letter-spacing:.04em;color:#fff;line-height:1.05}
+  .goldline{height:2px;max-width:420px;margin:12px auto 4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  #countdown{font-variant-numeric:tabular-nums;color:var(--gold2);font-size:17px;margin-top:4px}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px auto 4px;max-width:520px}
+  #barFill{height:100%;width:0%;background:linear-gradient(90deg,var(--grape),var(--gold));border-radius:999px;transition:width .1s linear}
+  .grapes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
   .grape{text-align:center}
   .ball{
     width:100%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-weight:900;font-size:20px;color:var(--orange);background:var(--ink);position:relative;
-    opacity:.38;transform:scale(.92);transition:all .25s ease;
+    font-weight:800;font-size:18px;color:#fff;position:relative;
+    background:radial-gradient(circle at 32% 28%, #c9a7eb, #7b3fb8 55%, #4a1e7a);
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.35);
+    opacity:.45; transform:scale(.92); transition:all .25s ease;
   }
-  .ball::after{content:"";position:absolute;top:-4px;right:2px;width:38%;height:22%;background:var(--paper);border-radius:100% 4px 100% 4px;transform:rotate(-18deg)}
-  .grape .month{font-size:13px;font-weight:800;margin-top:6px}
-  .grape .time{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.75}
-  .grape.active .ball{opacity:1;transform:scale(1.14);background:var(--paper);color:var(--ink);outline:3px solid var(--ink)}
-  .grape.active .ball::after{background:var(--ink)}
-  .grape.done .ball{opacity:1;transform:scale(1);background:transparent;border:3px solid var(--ink);color:var(--ink)}
+  .grape .month{font-size:12px;color:var(--muted);margin-top:5px}
+  .grape .time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;opacity:.8}
+  .grape.active .ball{opacity:1;transform:scale(1.14);outline:3px solid var(--gold);box-shadow:0 0 24px rgba(246,196,83,.75)}
+  .ball::after{content:"";position:absolute;top:-4px;right:2px;width:38%;height:22%;background:#57b24a;border-radius:100% 4px 100% 4px;transform:rotate(-18deg)}
+  .grape.done .ball{opacity:1;transform:scale(1);background:transparent;border:2.5px solid var(--gold);color:var(--gold);box-shadow:none}
   .grape.done .ball::after{display:none}
-  .grape.done .ball::before{content:"";position:absolute;top:-9px;right:-3px;width:14px;height:14px;background:var(--paper);
-    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-  /* ---- controls ---- */
-  .controls{display:flex;flex-wrap:wrap;gap:10px}
+  .grape.done .ball::before{content:"✦";position:absolute;top:-10px;right:-4px;font-size:14px;color:var(--gold2)}
+  .grape.done .month{color:var(--gold2)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   button,select{
-    font:inherit;border-radius:0;border:2.5px solid var(--ink);cursor:pointer;font-weight:800;
-    background:transparent;color:var(--ink);padding:11px 18px;font-size:15px;
+    font:inherit;border-radius:999px;border:1px solid var(--line);cursor:pointer;
+    background:rgba(255,255,255,.09);color:var(--text);padding:11px 18px;font-size:15px;
   }
-  button.primary{background:var(--ink);color:var(--orange)}
-  button.on{background:var(--paper);color:var(--ink)}
-  select{appearance:none}
-  .hint{color:var(--ink);font-size:14px;line-height:1.7;margin:14px 2px 0;font-weight:600}
-  h2{font-size:24px;font-weight:900;margin:2px 0 14px}
-  ol,ul{margin:0;padding-left:22px;line-height:1.95;font-size:16px;font-weight:600}
-  .warn{color:var(--paper);background:var(--ink);padding:0 6px;font-weight:900}
-  .gold{font-weight:900;text-decoration:underline;text-underline-offset:3px}
-  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;font-weight:600}
-  td,th{padding:9px 6px;border-bottom:2px solid var(--line);text-align:left}
-  th{font-weight:900}
-  tr.now td{background:var(--ink);color:var(--orange);font-weight:900}
-  footer{color:var(--ink);font-size:14px;line-height:1.8;margin-top:22px;font-weight:700}
-  footer .logo{font-size:30px;font-weight:900;line-height:.95;letter-spacing:-.02em}
+  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2703;font-weight:800;border:none}
+  button.on{outline:2px solid var(--ok)}
+  select{appearance:none;padding-right:18px}
+  select option{color:#111}
+  .hint{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;margin:12px 4px 0}
+  h2{font-size:19px;margin:4px 0 12px}
+  ol,ul{margin:0;padding-left:22px;line-height:1.9;color:#f3ecd9;font-size:15.5px}
+  .warn{color:var(--red);font-weight:700}
+  .gold{color:var(--gold2);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--gold2);font-weight:600}
+  tr.now td{background:rgba(246,196,83,.16);font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin-top:18px}
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
   .flash{animation:flash .5s ease}
-  @keyframes flash{0%{background:rgba(255,255,255,.55)}100%{background:transparent}}
+  @keyframes flash{0%{background:rgba(246,196,83,.35)}100%{background:transparent}}
 </style>
 </head>
 <body>
@@ -96,23 +95,13 @@
   </header>
 
   <section class="card phase" id="phaseCard">
-    <div id="bigSeconds">00</div>
-    <svg id="hands" viewBox="0 0 200 200" aria-hidden="true">
-      <line id="hourHand" x1="100" y1="100" x2="100" y2="46" stroke="#fff" stroke-width="7" stroke-linecap="butt"/>
-      <line id="minuteHand" x1="100" y1="100" x2="100" y2="14" stroke="#fff" stroke-width="5" stroke-linecap="butt"/>
-      <line id="secondHand" x1="100" y1="118" x2="100" y2="6" stroke="#fff" stroke-width="2"/>
-      <circle cx="100" cy="100" r="9" fill="#fff"/>
-    </svg>
-    <div class="fg">
-      <span id="phaseTag">准备中</span>
-      <div id="clock">--:--:--</div>
-      <div class="goldline"></div>
-      <div id="bigSecLabel">倒数秒数</div>
-      <div id="bigMsg">十二颗葡萄</div>
-      <p id="subMsg">一年十二个月，一个月一个愿望</p>
-      <div class="bar"><div id="barFill"></div></div>
-      <div id="countdown"></div>
-    </div>
+    <span id="phaseTag">准备中</span>
+    <div id="clock">--:--:--</div>
+    <div class="goldline"></div>
+    <div id="bigMsg">十二颗葡萄</div>
+    <p id="subMsg">一年十二个月，一个月一个愿望</p>
+    <div class="bar"><div id="barFill"></div></div>
+    <div id="countdown"></div>
   </section>
 
   <section class="card">
@@ -160,7 +149,7 @@
     </table>
   </section>
 
-  <footer><div class="logo">DOCE<br>UVAS</div>¡Feliz Año Nuevo!<br>节奏参照马德里 Puerta del Sol 钟楼：金球 23:59:32、四组双响预警、12 声正钟间隔约 3 秒。</footer>
+  <footer>¡Feliz Año Nuevo! 🎉<br>节奏参照马德里 Puerta del Sol 钟楼：金球 23:59:32、四组双响预警、12 声正钟间隔约 3 秒。</footer>
 </div>
 
 <script>
@@ -306,7 +295,7 @@ function confetti() {
     x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4,
     w: 6 + Math.random() * 7, h: 8 + Math.random() * 8, vy: 2 + Math.random() * 3.5,
     vx: -1.5 + Math.random() * 3, r: Math.random() * Math.PI, vr: -.1 + Math.random() * .2,
-    col: ["#0a0a0a", "#ffffff", "#ff4d00", "#ffd9c7"][Math.floor(Math.random() * 5)]
+    col: ["#f6c453", "#7ac74f", "#ff5d73", "#57e6a9", "#fff3d6"][Math.floor(Math.random() * 5)]
   }));
   const t0 = performance.now();
   (function frame(t) {
@@ -352,17 +341,6 @@ function tick() {
     (mode === "real" ? " · " + (tz === "Asia/Shanghai" ? "北京时间" : tz === "Europe/Madrid" ? "马德里时间" : "本机时间") : "");
 
   const tag = $("phaseTag"), big = $("bigMsg"), sub = $("subMsg"), bar = $("barFill"), cd = $("countdown");
-  // giant poster seconds + white clock hands
-  const bigSec = $("bigSeconds"), bigSecLabel = $("bigSecLabel");
-  if (diff > 60000) { bigSec.textContent = pad(Math.ceil(diff / 1000) % 60); bigSecLabel.textContent = "倒数秒数 · SECONDS"; }
-  else if (diff > 0) { bigSec.textContent = pad(Math.ceil(diff / 1000)); bigSecLabel.textContent = "距离午夜 · 秒"; }
-  else if (rel < 36000) { bigSec.textContent = pad(Math.max(1, 3 - Math.floor((rel % 3000) / 1000))); bigSecLabel.textContent = "下一颗倒数 · 秒"; }
-  else { bigSec.textContent = "12"; bigSecLabel.textContent = "十二颗吃完"; }
-  const sod = ((86400 - diff / 1000) % 86400 + 86400) % 86400;
-  const setHand = (id, deg) => $(id).setAttribute("transform", `rotate(${deg} 100 100)`);
-  setHand("secondHand", (sod % 60) * 6);
-  setHand("minuteHand", ((sod / 60) % 60) * 6);
-  setHand("hourHand", ((sod / 3600) % 12) * 30);
   let activeGrape = -1;
 
   if (diff > 28000) {
