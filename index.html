@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西班牙跨年 12 颗葡萄倒计时 · Las Doce Uvas</title>
+<meta name="description" content="按马德里太阳门广场钟楼节奏：预警钟别吃，00:00:00 第一颗，之后每 3 秒一颗，12 颗吃完迎新年。">
+<style>
+  :root{
+    --bg:#0d1026; --bg2:#1b1140; --card:rgba(255,255,255,.07); --line:rgba(255,255,255,.14);
+    --text:#fff8ec; --muted:#cfc7e8; --gold:#f6c453; --gold2:#ffdf8e;
+    --grape:#7ac74f; --grape-dark:#4c8a2d; --red:#ff5d73; --ok:#57e6a9;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    color:var(--text); min-height:100dvh;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(246,196,83,.28), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(122,199,79,.20), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2) 70%);
+    padding:20px 16px 40px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;margin:8px 0 14px}
+  .kicker{letter-spacing:.35em;font-size:12px;color:var(--gold2);text-transform:uppercase}
+  h1{margin:8px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.15}
+  .sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(8px)}
+  .phase{text-align:center;padding:26px 16px 20px}
+  #phaseTag{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);font-size:13px;letter-spacing:.15em}
+  #bigMsg{font-size:clamp(34px,9vw,64px);font-weight:800;line-height:1.15;margin:14px 0 6px}
+  #bigMsg .num{color:var(--gold)}
+  #subMsg{color:var(--muted);font-size:16px;min-height:24px;margin:0}
+  #clock{font-variant-numeric:tabular-nums;font-size:clamp(20px,5vw,30px);font-weight:700;margin-top:14px}
+  #countdown{font-variant-numeric:tabular-nums;color:var(--gold2);font-size:17px;margin-top:4px}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:16px auto 4px;max-width:520px}
+  #barFill{height:100%;width:0%;background:linear-gradient(90deg,var(--grape),var(--gold));border-radius:999px;transition:width .1s linear}
+  .grapes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+  @media(min-width:640px){.grapes{grid-template-columns:repeat(12,1fr)}}
+  .grape{text-align:center}
+  .ball{
+    width:100%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:18px;color:#17300c;
+    background:radial-gradient(circle at 32% 28%, #d9f7b8, var(--grape) 55%, var(--grape-dark));
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.35);
+    opacity:.45; transform:scale(.92); transition:all .25s ease;
+  }
+  .grape .month{font-size:12px;color:var(--muted);margin-top:5px}
+  .grape .time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;opacity:.8}
+  .grape.active .ball{opacity:1;transform:scale(1.14);outline:3px solid var(--gold);box-shadow:0 0 24px rgba(246,196,83,.75)}
+  .grape.done .ball{opacity:.95;transform:scale(1);filter:saturate(.55) brightness(.8)}
+  .grape.done .month{color:var(--ok)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  button,select{
+    font:inherit;border-radius:999px;border:1px solid var(--line);cursor:pointer;
+    background:rgba(255,255,255,.09);color:var(--text);padding:11px 18px;font-size:15px;
+  }
+  button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2703;font-weight:800;border:none}
+  button.on{outline:2px solid var(--ok)}
+  select{appearance:none;padding-right:18px}
+  select option{color:#111}
+  .hint{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;margin:12px 4px 0}
+  h2{font-size:19px;margin:4px 0 12px}
+  ol,ul{margin:0;padding-left:22px;line-height:1.9;color:#f3ecd9;font-size:15.5px}
+  .warn{color:var(--red);font-weight:700}
+  .gold{color:var(--gold2);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--gold2);font-weight:600}
+  tr.now td{background:rgba(246,196,83,.16);font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin-top:18px}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .flash{animation:flash .5s ease}
+  @keyframes flash{0%{background:rgba(246,196,83,.35)}100%{background:transparent}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header>
+    <div class="kicker">Las Doce Uvas de la Suerte</div>
+    <h1>🇪🇸 西班牙跨年吃葡萄 🍇</h1>
+    <p class="sub">跟着马德里太阳门广场的钟声：<b>预警钟别吃</b>，00:00:00 第一声正钟吃第 1 颗，之后每 3 秒一颗。</p>
+  </header>
+
+  <section class="card phase" id="phaseCard">
+    <span id="phaseTag">准备中</span>
+    <div id="bigMsg">距离午夜还有…</div>
+    <p id="subMsg">先把 12 颗葡萄数好放在手边</p>
+    <div class="bar"><div id="barFill"></div></div>
+    <div id="clock">--:--:--</div>
+    <div id="countdown"></div>
+  </section>
+
+  <section class="card">
+    <div class="grapes" id="grapes"></div>
+    <p class="hint">每一颗代表新年的一个月份，吃的时候在心里许一个愿。</p>
+  </section>
+
+  <section class="card">
+    <div class="controls">
+      <select id="tz" aria-label="选择时区">
+        <option value="Asia/Shanghai" selected>🇨🇳 北京时间午夜（今晚）</option>
+        <option value="Europe/Madrid">🇪🇸 马德里时间午夜</option>
+        <option value="local">📱 本机时间午夜</option>
+      </select>
+      <button id="soundBtn" class="primary">🔔 开启钟声</button>
+      <button id="rehearseBtn">🎬 彩排一次（32 秒后开始）</button>
+      <button id="practiceBtn">🍇 只练吃葡萄（5 秒后）</button>
+      <button id="fsBtn">⛶ 全屏</button>
+    </div>
+    <p class="hint" id="soundHint">⚠️ 浏览器要求先点一下才能出声：请在 23:55 前点「开启钟声」，保持页面在前台、别锁屏，音量开大。时间以你手机时钟为准，提前确认手机是自动校时。</p>
+  </section>
+
+  <section class="card">
+    <h2>正确吃法（照着做就行）</h2>
+    <ol>
+      <li><span class="gold">23:59:32</span> 金球落下、预警钟响起 —— <span class="warn">还别吃</span>，把第一颗捏在手里。</li>
+      <li><span class="gold">23:59:42 起</span> 四组双响「叮—当」×4 —— <span class="warn">还是别吃</span>，这是最容易吃错的地方。</li>
+      <li><span class="gold">00:00:00</span> 第一声正钟 —— <b>吃第 1 颗</b>（代表 1 月）。</li>
+      <li>之后<span class="gold">每 3 秒</span>一声钟、一颗葡萄：第 2 颗 00:00:03，第 3 颗 00:00:06 ……</li>
+      <li><span class="gold">00:00:33</span> 第 12 颗，00:00:36 前咽下，然后举杯迎新年 🥂</li>
+    </ol>
+    <ul>
+      <li>选小颗、无籽、皮薄的青葡萄，提前洗净擦干、摘掉梗，数好 12 颗放杯子里。</li>
+      <li>咬破就咽，别细嚼；跟不上就别硬追，跟着钟声节奏走，慢一点也没关系，安全第一。</li>
+      <li>想求桃花可以试试新玩法：躲到桌子底下吃。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>每一颗的时间表</h2>
+    <table>
+      <thead><tr><th>第几颗</th><th>月份</th><th>钟声时间</th><th>动作</th></tr></thead>
+      <tbody id="schedule"></tbody>
+    </table>
+  </section>
+
+  <footer>¡Feliz Año Nuevo! 🎉<br>节奏参照马德里 Puerta del Sol 钟楼：金球 23:59:32、四组双响预警、12 声正钟间隔约 3 秒。</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MONTHS = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+
+// ---- build grape grid + schedule ----
+const grapesEl = $("grapes"), schedEl = $("schedule");
+for (let i = 0; i < 12; i++) {
+  const d = document.createElement("div");
+  d.className = "grape"; d.id = "grape" + i;
+  d.innerHTML = `<div class="ball">${i + 1}</div><div class="month">${MONTHS[i]}</div><div class="time">00:00:${String(i * 3).padStart(2, "0")}</div>`;
+  grapesEl.appendChild(d);
+  const tr = document.createElement("tr"); tr.id = "row" + i;
+  tr.innerHTML = `<td>第 ${i + 1} 颗</td><td>${MONTHS[i]}</td><td>00:00:${String(i * 3).padStart(2, "0")}</td><td>${i === 0 ? "第一声正钟，开始吃" : i === 11 ? "最后一颗，咽下举杯" : "钟响就吃下一颗"}</td>`;
+  schedEl.appendChild(tr);
+}
+
+// ---- timezone helpers ----
+function tzOffsetMs(tz, date) {
+  const dtf = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const p = {};
+  for (const part of dtf.formatToParts(date)) p[part.type] = part.value;
+  const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return asUTC - Math.floor(date.getTime() / 1000) * 1000;
+}
+function zonedToUtc(tz, y, mo, d, h, mi, s) {
+  let guess = Date.UTC(y, mo - 1, d, h, mi, s);
+  for (let i = 0; i < 3; i++) guess = Date.UTC(y, mo - 1, d, h, mi, s) - tzOffsetMs(tz, new Date(guess));
+  return guess;
+}
+function yearInTz(tz, now) {
+  return +new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric" }).format(now);
+}
+function nextMidnight(tz) {
+  const now = Date.now();
+  if (tz === "local") {
+    const y = new Date(now).getFullYear();
+    let t = new Date(y, 0, 1, 0, 0, 0).getTime();
+    if (now > t + 60000) t = new Date(y + 1, 0, 1, 0, 0, 0).getTime();
+    return t;
+  }
+  const y = yearInTz(tz, new Date(now));
+  let t = zonedToUtc(tz, y, 1, 1, 0, 0, 0);
+  if (now > t + 60000) t = zonedToUtc(tz, y + 1, 1, 1, 0, 0, 0);
+  return t;
+}
+function fmtClock(tz, now) {
+  const opts = { hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" };
+  if (tz !== "local") opts.timeZone = tz;
+  return new Intl.DateTimeFormat("zh-CN", opts).format(now);
+}
+
+// ---- state ----
+let tz = $("tz").value;
+let target = nextMidnight(tz);       // ms epoch of 00:00:00
+let mode = "real";                    // real | rehearse | practice
+let fired = new Set();
+let audioCtx = null, soundOn = false, wakeLock = null;
+
+$("tz").addEventListener("change", e => {
+  tz = e.target.value; mode = "real"; target = nextMidnight(tz); fired.clear();
+});
+
+// ---- audio: synthesized bells ----
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+function bell(freq, when, gainVal, dur) {
+  if (!audioCtx) return;
+  const t = when;
+  const master = audioCtx.createGain();
+  master.gain.setValueAtTime(gainVal, t);
+  master.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  master.connect(audioCtx.destination);
+  [[1, 1], [2.02, .55], [2.74, .32], [3.76, .18], [5.4, .08]].forEach(([m, a]) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq * m; g.gain.value = a;
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur);
+  });
+}
+function playEvent(kind) {
+  if (!soundOn || !audioCtx) return;
+  const t = audioCtx.currentTime + 0.02;
+  if (kind === "carillon") {           // rapid warning chimes
+    [880, 1046, 1318, 1046, 880, 1046, 1318, 1568].forEach((f, i) => bell(f, t + i * 0.42, .12, 1.2));
+  } else if (kind === "cuarto") {      // double strike ding-dong, do NOT eat
+    bell(1174, t, .22, 1.4); bell(880, t + 0.7, .22, 1.6);
+  } else if (kind === "grape") {       // deep single chime: eat!
+    bell(659, t, .5, 2.6); bell(330, t, .25, 2.6);
+  } else if (kind === "finish") {
+    [523, 659, 784, 1046].forEach((f, i) => bell(f, t + i * 0.22, .25, 2));
+  }
+}
+$("soundBtn").addEventListener("click", async () => {
+  ensureAudio(); soundOn = true;
+  $("soundBtn").textContent = "🔔 钟声已开启（点我试听）";
+  $("soundBtn").classList.add("on");
+  $("soundHint").textContent = "✅ 钟声已开启。保持页面在前台、别锁屏；23:59:32 预警钟响起时还别吃，00:00:00 第一声正钟吃第 1 颗。";
+  playEvent("grape");
+  try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+});
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible" && soundOn) {
+    try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+  }
+});
+$("rehearseBtn").addEventListener("click", () => {
+  ensureAudio(); if (!soundOn) $("soundBtn").click();
+  mode = "rehearse"; target = Date.now() + 32000; fired.clear();
+});
+$("practiceBtn").addEventListener("click", () => {
+  ensureAudio(); if (!soundOn) $("soundBtn").click();
+  mode = "practice"; target = Date.now() + 5000; fired.clear();
+});
+$("fsBtn").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+
+// ---- confetti ----
+function confetti() {
+  const c = $("confetti"), x = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const ps = Array.from({ length: 160 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4,
+    w: 6 + Math.random() * 7, h: 8 + Math.random() * 8, vy: 2 + Math.random() * 3.5,
+    vx: -1.5 + Math.random() * 3, r: Math.random() * Math.PI, vr: -.1 + Math.random() * .2,
+    col: ["#f6c453", "#7ac74f", "#ff5d73", "#57e6a9", "#fff3d6"][Math.floor(Math.random() * 5)]
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of ps) {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col;
+      x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+    }
+    if (t - t0 < 4500) requestAnimationFrame(frame); else x.clearRect(0, 0, c.width, c.height);
+  })(t0);
+}
+
+// ---- main loop ----
+const EVENTS = [
+  { at: -28000, id: "carillon", kind: "carillon" },
+  { at: -18000, id: "cuarto1", kind: "cuarto" },
+  { at: -14000, id: "cuarto2", kind: "cuarto" },
+  { at: -10000, id: "cuarto3", kind: "cuarto" },
+  { at: -6000,  id: "cuarto4", kind: "cuarto" },
+  ...Array.from({ length: 12 }, (_, i) => ({ at: i * 3000, id: "grape" + i, kind: "grape" })),
+  { at: 36000, id: "finish", kind: "finish" }
+];
+
+function pad(n) { return String(n).padStart(2, "0"); }
+
+function tick() {
+  const now = Date.now();
+  const diff = target - now;           // ms until midnight (negative after)
+  const rel = -diff;                   // ms since midnight
+
+  // fire due sound/vibration events (only if we were watching before they passed)
+  for (const ev of EVENTS) {
+    if (rel >= ev.at && rel < ev.at + 1500 && !fired.has(ev.id)) {
+      fired.add(ev.id); playEvent(ev.kind);
+      if (navigator.vibrate) navigator.vibrate(ev.kind === "grape" ? 220 : ev.kind === "finish" ? [200, 100, 200, 100, 400] : 80);
+      if (ev.kind === "grape") { const card = $("phaseCard"); card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+      if (ev.kind === "finish") confetti();
+    }
+  }
+
+  $("clock").textContent = (mode === "real" ? fmtClock(tz, now) : "彩排中") +
+    (mode === "real" ? " · " + (tz === "Asia/Shanghai" ? "北京时间" : tz === "Europe/Madrid" ? "马德里时间" : "本机时间") : "");
+
+  const tag = $("phaseTag"), big = $("bigMsg"), sub = $("subMsg"), bar = $("barFill"), cd = $("countdown");
+  let activeGrape = -1;
+
+  if (diff > 28000) {
+    const s = Math.floor(diff / 1000);
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+    tag.textContent = mode === "real" ? "等待午夜" : "彩排等待";
+    big.innerHTML = "距离午夜还有";
+    sub.textContent = "把 12 颗葡萄数好放手边，第一颗先捏在手里";
+    cd.textContent = (d ? d + " 天 " : "") + pad(h) + ":" + pad(m) + ":" + pad(ss) + " 后吃第 1 颗";
+    bar.style.width = "0%";
+  } else if (diff > 18000) {
+    tag.textContent = "⚠️ 预警钟 · 还别吃";
+    big.innerHTML = "金球落下<br>还别吃！";
+    sub.textContent = "这是预警，不是正钟。捏好第 1 颗，等双响结束";
+    cd.textContent = "还有 " + Math.ceil(diff / 1000) + " 秒到午夜";
+    bar.style.width = ((28000 - diff) / 28000 * 100) + "%";
+  } else if (diff > 0) {
+    const n = Math.min(4, Math.floor((18000 - diff) / 4000) + 1);
+    tag.textContent = "⚠️ 四组双响 · 还别吃";
+    big.innerHTML = "叮—当 × " + n + "<br>还别吃！";
+    sub.textContent = "双响是预警；下一声低沉的单响才是第 1 颗";
+    cd.textContent = "还有 " + Math.ceil(diff / 1000) + " 秒吃第 1 颗";
+    bar.style.width = ((28000 - diff) / 28000 * 100) + "%";
+  } else if (rel < 36000) {
+    activeGrape = Math.min(11, Math.floor(rel / 3000));
+    const inWindow = rel - activeGrape * 3000;
+    tag.textContent = "🔔 正钟响起 · 吃！";
+    big.innerHTML = "吃第 <span class='num'>" + (activeGrape + 1) + "</span> 颗！";
+    sub.textContent = "代表 " + MONTHS[activeGrape] + "，心里许个愿 · " +
+      (activeGrape < 11 ? "下一颗在 " + (3 - inWindow / 1000).toFixed(1) + " 秒后" : "最后一颗，咽下它！");
+    cd.textContent = "00:00:" + pad(Math.floor(rel / 1000)) + " · 已吃 " + (activeGrape + 1) + " / 12";
+    bar.style.width = (inWindow / 3000 * 100) + "%";
+  } else {
+    tag.textContent = "🎉 新年快乐";
+    big.innerHTML = "¡Feliz Año Nuevo!";
+    sub.textContent = "12 颗吃完啦，举杯迎接新的一年 🥂";
+    cd.textContent = mode === "real" ? "明年同一时间再来" : "彩排结束，今晚照这个节奏吃";
+    bar.style.width = "100%";
+    activeGrape = 12;
+  }
+
+  for (let i = 0; i < 12; i++) {
+    const g = $("grape" + i), r = $("row" + i);
+    g.classList.toggle("active", i === activeGrape);
+    g.classList.toggle("done", i < activeGrape);
+    r.classList.toggle("now", i === activeGrape);
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
