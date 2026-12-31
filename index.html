@@ -96,7 +96,7 @@
 
   <section class="card">
     <div class="grapes" id="grapes"></div>
-    <p class="hint">每一颗代表新年的一个月份，吃的时候在心里许一个愿。</p>
+    <p class="hint">一月许愿 · 二月许愿 · …… · 十二月许愿</p>
   </section>
 
   <section class="card">
@@ -119,7 +119,7 @@
     <ol>
       <li><span class="gold">23:59:32</span> 金球落下、预警钟响起 —— <span class="warn">还别吃</span>，把第一颗捏在手里。</li>
       <li><span class="gold">23:59:42 起</span> 四组双响「叮—当」×4 —— <span class="warn">还是别吃</span>，这是最容易吃错的地方。</li>
-      <li><span class="gold">00:00:00</span> 第一声正钟 —— <b>吃第 1 颗</b>（代表 1 月）。</li>
+      <li><span class="gold">00:00:00</span> 第一声正钟 —— <b>吃第 1 颗</b>，一月许愿。</li>
       <li>之后<span class="gold">每 3 秒</span>一声钟、一颗葡萄：第 2 颗 00:00:03，第 3 颗 00:00:06 ……</li>
       <li><span class="gold">00:00:33</span> 第 12 颗，00:00:36 前咽下，然后举杯迎新年 🥂</li>
     </ol>
@@ -144,7 +144,7 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const MONTHS = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+const MONTHS = ["一月许愿","二月许愿","三月许愿","四月许愿","五月许愿","六月许愿","七月许愿","八月许愿","九月许愿","十月许愿","十一月许愿","十二月许愿"];
 
 // ---- build grape grid + schedule ----
 const grapesEl = $("grapes"), schedEl = $("schedule");
@@ -344,7 +344,7 @@ function tick() {
     const inWindow = rel - activeGrape * 3000;
     tag.textContent = "🔔 正钟响起 · 吃！";
     big.innerHTML = "吃第 <span class='num'>" + (activeGrape + 1) + "</span> 颗！";
-    sub.textContent = "代表 " + MONTHS[activeGrape] + "，心里许个愿 · " +
+    sub.textContent = MONTHS[activeGrape] + " · " +
       (activeGrape < 11 ? "下一颗在 " + (3 - inWindow / 1000).toFixed(1) + " 秒后" : "最后一颗，咽下它！");
     cd.textContent = "00:00:" + pad(Math.floor(rel / 1000)) + " · 已吃 " + (activeGrape + 1) + " / 12";
     bar.style.width = (inWindow / 3000 * 100) + "%";
